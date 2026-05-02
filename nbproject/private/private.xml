@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/LoginControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Horario.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/DashboardControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/DashboardDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/DocenteControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Usuario.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/DocenteQRControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Vista/AdministradorVista.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/DocenteDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/AlumnoControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/HorarioControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Docente.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Vista/LoginVista.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Conexion.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/AlumnoDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/HorarioDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/AlumnoQRControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/AsistenteControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Vista/AsistenteVista.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/UsuarioControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Servicios/NotificationService.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/UsuarioDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/AsistenciaDAO.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/GlobalReloadControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Alumno.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Modelo/Asistencia.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/Controlador/AdministradorControlador.java</file>
+            <file>file:/C:/Users/ERICK/Documents/NetBeansProjects/AsistenciaApp/src/asistenciaapp/AsistenciaApp.java</file>
+        </group>
+    </open-files>
+</project-private>
