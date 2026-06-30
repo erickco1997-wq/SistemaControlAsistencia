@@ -12,9 +12,9 @@ import java.sql.SQLException;
 public class Conexion {
     // Configuración de la cadena de conexión
     private final String bd = "ControlAsistenciaQR";
-    private final String url = "jdbc:sqlserver://LAPTOP-1LTE6S84\\SQLEXPRESS:1433;databaseName=" + bd + ";encrypt=true;trustServerCertificate=true;";
+    private final String url = "jdbc:sqlserver://DESKTOP-K06OSN1\\SQLEXPRESS:1433;databaseName=" + bd + ";encrypt=true;trustServerCertificate=true;";
     private final String user = "usuario123"; // Cambia esto
-    private final String pass = "12345678"; // Cambia esto
+    private final String pass = "123"; // Cambia esto
     
     public Connection getConexion() {
         Connection con = null;

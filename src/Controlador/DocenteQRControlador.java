@@ -208,7 +208,7 @@ public class DocenteQRControlador implements ActionListener {
 
         // ── 7. Nombres ────────────────────────────────────────────────
         g2.setColor(new Color(40, 40, 40));
-        g2.setFont(new Font("Arial", Font.PLAIN, 34));
+        g2.setFont(new Font("Arial", Font.PLAIN, 38));
         String nombres = vista.txtNombreDocQR.getText();
         while (g2.getFontMetrics().stringWidth(nombres) > ancho - 40 && g2.getFont().getSize() > 18) {
             g2.setFont(g2.getFont().deriveFont((float)(g2.getFont().getSize() - 2)));

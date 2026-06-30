@@ -1,4 +1,4 @@
-package Servicios;
+package Servicios;  
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -6,8 +6,8 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 public class NotificationService {
-    private static final String API_URL = "https://api.ultramsg.com/instance165465/messages/chat";
-    private static final String TOKEN = "5pmoqbl9rzjt5ocb";
+    private static final String API_URL = "https://api.ultramsg.com/instance181453/messages/chat";
+    private static final String TOKEN = "sxveuzl7ei1sqqa8";
     
     public static void enviarNotificacionEntrada(String telefono, String nombre, String hora, String fecha, String estado) {
         String emoji = estado.equalsIgnoreCase("Tarde") ? "⚠️" : "✅";

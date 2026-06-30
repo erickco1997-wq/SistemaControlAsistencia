@@ -22,6 +22,7 @@ public class AlumnoQRControlador implements ActionListener {
     private AdministradorVista vista;
     private AlumnoDAO dao;
     private String rutaFotoTemporal = "";
+    private String telefonoAlumno = "";
     private final String RUTA_CARNETS = System.getProperty("user.home") + File.separator + "Documents" + File.separator + "QR_Alumnos";
 
     public AlumnoQRControlador(AdministradorVista vista, AlumnoDAO dao) {
@@ -188,20 +189,34 @@ public class AlumnoQRControlador implements ActionListener {
         int tamFoto = 230;
         int xFoto   = (ancho - tamFoto) / 2;
         int yFoto   = 110;
-        g2.setColor(new Color(0, 0, 0, 40));
-        g2.fillRoundRect(xFoto + 5, yFoto + 5, tamFoto, tamFoto, 18, 18);
-        g2.setColor(azulMedio);
-        g2.setStroke(new BasicStroke(5));
-        g2.drawRoundRect(xFoto - 3, yFoto - 3, tamFoto + 6, tamFoto + 6, 20, 20);
+        
         if (!rutaFotoTemporal.isEmpty()) {
-            Image foto = new ImageIcon(rutaFotoTemporal).getImage();
-            Shape clip = new java.awt.geom.RoundRectangle2D.Float(xFoto, yFoto, tamFoto, tamFoto, 16, 16);
-            g2.setClip(clip);
-            g2.drawImage(foto, xFoto, yFoto, tamFoto, tamFoto, null);
-            g2.setClip(null);
-        } else {
+    Image fotoOriginal = new ImageIcon(rutaFotoTemporal).getImage();
+    int imgW = fotoOriginal.getWidth(null);
+    int imgH = fotoOriginal.getHeight(null);
+
+    // Altura fija del contenedor, ancho proporcional
+    int destH = tamFoto + 5;
+    double scale = (double) destH / imgH;
+    int destW = (int)(imgW * scale);   // ancho calculado proporcionalmente
+
+    // Centrar horizontalmente en el espacio original
+    int xFotoAjustado = (ancho - destW) / 2;
+
+    // Borde y sombra con el nuevo ancho
+    g2.setColor(new Color(0, 0, 0, 40));
+    g2.fillRoundRect(xFotoAjustado + 5, yFoto + 5, destW, destH, 18, 18);
+    g2.setColor(azulMedio);
+    g2.setStroke(new BasicStroke(5));
+    g2.drawRoundRect(xFotoAjustado - 3, yFoto - 3, destW + 6, destH + 6, 20, 20);
+
+    Shape clip = new java.awt.geom.RoundRectangle2D.Float(xFotoAjustado, yFoto, destW, destH, 16, 16);
+    g2.setClip(clip);
+    g2.drawImage(fotoOriginal, xFotoAjustado, yFoto, destW, destH, null);
+    g2.setClip(null);
+}else {
             g2.setColor(new Color(210, 220, 230));
-            g2.fillRoundRect(xFoto, yFoto, tamFoto, tamFoto, 16, 16);
+            g2.fillRoundRect(xFoto, yFoto, tamFoto, tamFoto + 5, 16, 16);
             g2.setColor(new Color(150, 170, 190));
             g2.fillOval(xFoto + 80, yFoto + 30,  70, 70);
             g2.fillRoundRect(xFoto + 60, yFoto + 110, 110, 90, 40, 40);
@@ -386,7 +401,7 @@ public class AlumnoQRControlador implements ActionListener {
         // ── 8. Teléfono ───────────────────────────────────────────────
         g2.setColor(azulOscuro);
         g2.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 46));
-        String tel = "+51 987 654 321";
+        String tel = "+51 "+telefonoAlumno;
         g2.drawString(tel, (ancho - g2.getFontMetrics().stringWidth(tel)) / 2, yContacto + 100);
 
         g2.setFont(new Font("Arial", Font.BOLD, 20));
@@ -504,6 +519,10 @@ public class AlumnoQRControlador implements ActionListener {
         vista.txtDniAluQR.setText(tabla.getValueAt(fila, 3).toString());
         vista.txtGradoAluQR.setText(tabla.getValueAt(fila, 4).toString());
         vista.txtSeccionAluQR.setText(tabla.getValueAt(fila, 5).toString());
+        
+        String codigo = tabla.getValueAt(fila, 0).toString();
+    Alumno a = dao.buscarPorCodigo(codigo);
+    telefonoAlumno = (a != null && a.getTelefono() != null) ? a.getTelefono() : "N/A";
     }
 
     private void llenarCamposDesdeResultados(int fila) {
@@ -512,6 +531,10 @@ public class AlumnoQRControlador implements ActionListener {
         vista.txtDniAluQR.setText(vista.tableAlumnosQR_Resultados.getValueAt(fila, 2).toString());
         vista.txtGradoAluQR.setText(vista.tableAlumnosQR_Resultados.getValueAt(fila, 3).toString());
         vista.tableAlumnosQR.clearSelection();
+        
+            String codigo = vista.tableAlumnosQR_Resultados.getValueAt(fila, 4).toString();
+    Alumno a = dao.buscarPorCodigo(codigo);
+    telefonoAlumno = (a != null && a.getTelefono() != null) ? a.getTelefono() : "N/A";
     }
 
     private void limpiarTodo() {
@@ -524,6 +547,7 @@ public class AlumnoQRControlador implements ActionListener {
         rutaFotoTemporal = "";
         vista.tableAlumnosQR.clearSelection();
         vista.tableAlumnosQR_Resultados.clearSelection();
+        telefonoAlumno = "";
     }
 
     public void listarTablaSuperior() {
